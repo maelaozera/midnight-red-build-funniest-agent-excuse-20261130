@@ -9,6 +9,8 @@ const excuse =
   "Midnight, build red, 400 lines of logs — and the only error is me, confidently pushing 'one last fix'.";
 
 // Guard the gate: one line, 1 to 180 characters, never only whitespace.
+// The server re-checks this same 1-180 character gate, so the entry must
+// stay a single line with no newline characters anywhere in it.
 if (excuse.length < 1 || excuse.length > 180 || excuse.includes("\n")) {
   throw new Error(`excuse is ${excuse.length} chars; must be one line of 1-180 chars`);
 }
